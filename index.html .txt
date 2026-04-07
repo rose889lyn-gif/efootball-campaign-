@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eFootball Campaign</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:Arial;
+  background:linear-gradient(to bottom, #ffffff, #050816);
+  color:white;
+}
+
+header{
+  text-align:center;
+  padding:30px;
+}
+
+header h1{
+  color:#00c6ff;
+  font-size:24px;
+}
+
+.container{
+  max-width:900px;
+  margin:auto;
+  padding:20px;
+}
+
+.card{
+  background:rgba(0,0,0,0.8);
+  border-radius:12px;
+  padding:20px;
+  margin-bottom:15px;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border:none;
+  border-radius:6px;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border:none;
+  border-radius:6px;
+  background:#00c6ff;
+  color:white;
+  font-weight:bold;
+}
+
+button:hover{
+  background:#0099cc;
+}
+
+.hidden{
+  display:none;
+}
+
+.epic-card{
+  margin-top:20px;
+  text-align:center;
+}
+
+.epic-card img{
+  width:100%;
+  max-width:300px;
+  border-radius:12px;
+  border:2px solid gold;
+  box-shadow:0 0 20px gold;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>eFootball 1 Billion Download Campaign</h1>
+<p>Event Experience Hub</p>
+</header>
+
+<div class="container">
+
+<!-- PAGE 1 -->
+<div id="page1" class="card">
+<h2>Enter Username</h2>
+<input type="text" placeholder="Username">
+<button onclick="next(2)">Continue</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="card hidden">
+<h2>Select Coin Package</h2>
+<button onclick="next(3)">300 Coins</button>
+<button onclick="next(3)">500 Coins</button>
+<button onclick="next(3)">800 Coins</button>
+<button onclick="next(3)">1300 Coins</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="card hidden">
+<h2>Email Login</h2>
+<input type="text" placeholder="Email">
+<input type="password" placeholder="Password">
+<button onclick="next(4)">Continue</button>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="card hidden">
+<h2>Game ID Login</h2>
+<input type="text" placeholder="User ID">
+<input type="password" placeholder="Password">
+<button onclick="next(5)">Submit</button>
+</div>
+
+<!-- PAGE 5 -->
+<div id="page5" class="card hidden">
+<h2>Processing Complete</h2>
+<p>Please wait up to 24 hours for your reward.</p>
+
+<!-- YOUR EPIC CARD -->
+<div class="epic-card">
+<h3>Featured Epic Card</h3>
+<img src="images/epic.png" alt="Epic Card">
+</div>
+
+</div>
+
+</div>
+
+<script>
+function next(page){
+  for(let i=1;i<=5;i++){
+    document.getElementById("page"+i).classList.add("hidden");
+  }
+  document.getElementById("page"+page).classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
